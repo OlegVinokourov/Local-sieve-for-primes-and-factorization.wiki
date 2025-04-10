@@ -164,17 +164,17 @@ for k in range(29, 30, 1):
     hops2[bsize - 1] = '0, '  # Mark last zero (x^2), because this is exception. Other numbers is shifting fast forward
 
     for i in range(0, k-1):
-        p1 = pos # Отмечаем основную веху (в самом низу)
-        p2 = pos + step # Отмечааем веху выше посередине
-        if p2 >= 0 or p2 < bsize: # этот маркер работает с самого начала, пока не выходит за окно блока, потом уже не возвращается
+        p1 = pos # starting position is the lowest (biggest number)
+        p2 = pos + step # mark next position on dynamic sieve
+        if p2 >= 0 or p2 < bsize: # for first numbers (highest one) we mark one position forward, but always check bounds of block
             hops2[p2] += str(i) + ", "
-        for j in range(p1, -1, -step): # А здесь ставим первую веху и уходим назад (в более высокие числа), пока не достигаем нижней границы блока
+        for j in range(p1, -1, -step): # That's the main sieve - the mark lowest number, and going down with fixed steps until we hit the border of block
             if j >= 0 or j < bsize:
                 hops2[j] += str(i) + ", "
 
-        # После того, как проставили все маркеры на текущем цикле, обновляем шаг и позицию
-        step -= 1
-        pos = pos + 3 + i * 2
+        # This is dynamic calculating of next step
+        step -= 1 # decrement step of sieve by 1, and this is same as Sieve of Eratosphenes (SoE)
+        pos = pos + 3 + i * 2 # This is idiocrazy of local sieve, because it is starting from different point than SoE
 
     print (inRed("Sieve of Oleg"))
     for i in range(0, bsize):
