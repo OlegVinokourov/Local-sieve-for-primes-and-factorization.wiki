@@ -49,7 +49,7 @@ for n in range(29, 30, 1):
     sqr_next = (n+1) * (n+1)
     print(inGreen("Base=["), base_sqr, ", ", sqr_next, ")")
     for k in range(base_sqr, sqr_next):
-        # начинаем разложение с базового квадрата min((k-n^2))
+        # begin factorization from base X^2 plus some k: min((k-n^2))
         x = n
         z = k % x
         h = 0
@@ -161,7 +161,7 @@ for k in range(29, 30, 1):
     pos = 0
     step = k
 
-    hops2[bsize - 1] = '0, '  # Последняя веха в самом верху, дальше ее не отмечаем, так как на 2x и более вперед больше не убежит никогда, только назад
+    hops2[bsize - 1] = '0, '  # Mark last zero (x^2), because this is exception. Other numbers is shifting fast forward
 
     for i in range(0, k-1):
         p1 = pos # Отмечаем основную веху (в самом низу)
